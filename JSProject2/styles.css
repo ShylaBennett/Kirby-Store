@@ -1,0 +1,196 @@
+/* Show it's not fixed to the top */
+body {
+  min-height: 75rem;
+}
+
+.banner-region {
+  background-color: blue;
+  color: #fff;
+  padding: 0px;
+}
+
+.banner-region2 {
+  background-color: purple;
+  color: #fff;
+}
+
+.custom-bg-pink {
+  background-color: #e79fc3;
+}
+
+.navbar-brand {
+  font-family: 'Dancing Script', cursive;
+  src: url('DancingScript-VariableFont_wght.ttf');
+}
+
+.nav-item {
+  padding: 30px;
+}
+
+.nav-item:hover {
+  color: #ffffff;
+}
+
+.fb-300 {
+  float:left;
+  width:300px;
+  border: 1px solid black;
+  height:200px;
+  margin-left:20px;
+}
+
+.clearfix:after {
+  content: '';
+  display: block;
+  clear: both;
+}
+
+.slider {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.slider img {
+  width: 100%;
+  height: 100%;
+}
+
+.slider li {
+  list-style-type: none;
+}
+
+.slider li img {
+  width: 100%;
+  height: 300px;
+  object-fit: contain;
+}
+
+.modal {
+  max-width: 600px;
+  width: 100%;
+  padding: 20px;
+  background-color: #fff;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.modal img {
+  object-fit: cover;
+  width: 100%; 
+    max-height: 500px; 
+    object-position: center; 
+}
+
+#productList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: space-between;
+}
+
+.product {
+  box-sizing: border-box;
+  padding: 10px;
+  background-color: #f8f9fa;
+  margin-bottom: 20px;
+  width: 32%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 400px;  
+}
+
+.product img {
+  width: 100%;
+  height: 200px;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+
+.product h2, .product p {
+  margin-top: 10px;
+}
+
+.product button {
+  margin-top: auto; 
+  padding: 10px 20px;
+  background-color: #fcc3ee;
+  color: #6f6805;
+  border: none;
+  cursor: pointer;
+  text-align: center;
+  font-size: 16px;
+  transition: background-color 0.3s ease;
+  display: block;
+  width: 100%;  
+}
+
+.product button:hover {
+  background-color: #e6e034;
+}
+
+/* Style for the main image inside the modal */
+.main-image {
+  width: 100%;   
+  height: auto;  
+  max-width: 600px; 
+  margin-bottom: 20px; 
+}
+
+/* Style for the gallery images inside the modal */
+.gallery-image {
+  max-width: 60px;  
+  max-height: 60px; 
+}
+
+
+.fancybox-content img {
+  max-width: 90%; 
+  height: auto;
+}
+
+.img-fluid.main-image {
+  max-width: 600px; 
+  height: 600px; 
+  margin: 10px auto; 
+  display: block; 
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  margin-bottom: 10px;
+  background-color: #f8f9fa;
+}
+
+.cart-item img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  margin-right: 10px;
+}
+
+#cartTotal {
+  margin-top: 20px;
+  font-weight: bold;
+}
+
+/* Responsive Media Queries */
+
+/* For medium screens (tablets or larger) show 3 products per row */
+@media (max-width: 1024px) {
+  .product {
+    /* 2 products per row on medium screen */
+    width: 48%; 
+  }
+}
+
+/* For smaller screens (phones) show 1 product per row */
+@media (max-width: 768px) {
+  .product {
+    width: 100%; 
+  }
+}

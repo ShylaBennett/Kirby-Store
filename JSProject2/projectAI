@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <title>Shop Kirby!</title>
+    <script src="https://code.jquery.com/jquery-2.2.4.js"></script>
+    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-modal/0.9.1/jquery.modal.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-modal/0.9.1/jquery.modal.min.css" />
+    <link href="./css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="sss/sss.css">
+    <script type="text/javascript" src="sss/sss.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" />
+    <link href="styles.css" rel="stylesheet">
+
+    <script type="text/javascript">
+
+// Initialize an empty cart
+let cartItems = [];
+
+// Fetch and display products from API
+axios({
+    method: "get",
+    url: "https://codethesolution.com/nscc/project2700-shyla.php",
+})
+.then(function (response) {
+    console.log(response.data);
+    const data = response.data;
+    const productsDiv = document.getElementById("productList");
+
+    // Loop through each product and create HTML
+    data.forEach((product, i) => {
+        const productDiv = document.createElement("div");
+        productDiv.className = "product";
+        productDiv.innerHTML = `
+            <h2>${product.title}</h2>
+            <img src="${product.image_main}" alt="${product.image_main}" class="img-fluid">
+            <p>Price: $${product.price}</p>
+            <p><button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modal${i}">View</button></p>
+            <div class="modal fade" id="modal${i}" tabindex="-1" aria-labelledby="modalLabel${i}" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="modalLabel${i}">${product.title}</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <p>${product.description}</p>
+                            <p>Price: $${product.price}</p>
+                            <a href="${product.image_main}" data-fancybox="gallery${i}" class="img-fluid mb-3" data-caption="${product.title}">
+                                <img src="${product.image_main}" alt="${product.image_main}" class="img-fluid main-image">
+                            </a>
+                            ${[product.image_large, product.image_gallery_1, product.image_gallery_2, product.image_gallery_3, product.image_gallery_4, product.image_gallery_5, product.image_gallery_6]
+                                .map(image => image ? `<a href="${image}" data-fancybox="gallery${i}" data-caption="${product.title}">
+                                    <img src="${image}" alt="${image}" class="img-fluid gallery-image">
+                                </a>` : '').join('')}
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-success add-to-cart" data-product-id="${product.id}" data-title="${product.title}" data-price="${product.price}" data-image="${product.image_main}">Add to Cart</button>
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>`;
+        productsDiv.appendChild(productDiv);
+    });
+
+    // Add event listeners for the "Add to Cart" buttons
+    document.querySelectorAll('.add-to-cart').forEach(button => {
+        button.addEventListener('click', function() {
+            const product = {
+                id: this.dataset.productId,
+                title: this.dataset.title,
+                price: parseFloat(this.dataset.price),
+                image: this.dataset.image
+            };
+            cartItems.push(product);
+            updateCart();
+        });
+    });
+
+    // Initialize modals
+    $('.modal').modal();
+})
+.catch(function (error) {
+    console.log(error);
+});
+
+// Page navigation logic
+function showPage(pageId) {
+    document.querySelectorAll('.page').forEach(page => page.style.display = 'none');
+    document.getElementById(pageId).style.display = 'block';
+}
+
+// Update Cart display
+function updateCart() {
+    const cartDiv = document.getElementById("cartItems");
+    cartDiv.innerHTML = '';  // Clear previous cart items
+
+    let total = 0;
+
+    // Loop through cart items and display them
+    cartItems.forEach(item => {
+        total += item.price;
+        const itemDiv = document.createElement("div");
+        itemDiv.className = "cart-item";
+        itemDiv.innerHTML = `
+            <img src="${item.image}" alt="${item.title}" class="cart-item-image">
+            <p>${item.title}</p>
+            <p>$${item.price}</p>
+        `;
+        cartDiv.appendChild(itemDiv);
+    });
+
+    // Display the total cost
+    const totalDiv = document.getElementById("cartTotal");
+    totalDiv.innerHTML = `Total: $${total.toFixed(2)}`;
+}
+
+// Initialize page and plugins
+window.onload = function () {
+    showPage('products');
+};
+$(document).ready(function () {
+    $('.slider').sss({ slideSpeed: 500, autoPlay: true, transitionSpeed: 1000 });
+    Fancybox.bind("[data-fancybox]", { Thumbs: { autoStart: true } });
+});
+    </script>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-md navbar-light custom-bg-pink mb-4">
+        <div class="container-fluid">
+            <img src="kirbylogo.png" alt="Kirby Logo" width="100" height="100" class="d-inline-block align-text-top">
+            <a class="navbar-brand" href="#">Kirby Land</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav me-auto mb-2 mb-md-0">
+                    <li class="nav-item"><a href="#" onclick="showPage('products')">Products</a></li>
+                    <li class="nav-item"><a href="#" onclick="showPage('about')">About</a></li>
+                    <li class="nav-item"><a href="#" onclick="showPage('contact')">Contact</a></li>
+                </ul>
+                <form class="d-flex" role="search">
+                    <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+                    <button class="btn btn-outline-success" type="submit">Search</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Slider -->
+    <div class="slider">
+        <li><img src="set_1_box.jpg"></li>
+        <li><img src="set_2_box.jpg"></li>
+        <li><img src="set_3_box.jpg"></li>
+        <li><img src="set_4_box.jpg"></li>
+        <li><img src="set_5_box.jpg"></li>
+        <li><img src="kirbychains1.jpg"></li>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Products Section -->
+        <div id="products" class="page">
+            <h1>Products</h1>
+            <hr>
+            <p>Enjoy some of the latest, most popular Kirby products!</p>
+            <div id="productList" class="products">
+                <div id="cart" class="page">
+                    <h1>Your Cart</h1>
+                    <hr>
+                    <div id="cartItems"></div>
+                    <div id="cartTotal"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- About Section -->
+        <div id="about" class="page">
+            <h1>About</h1>
+            <hr>
+            <p>Welcome to Kirby Land! We are dedicated to giving you the best, cutest Kirby supplies possible!</p>
+            <section id="aboutStore">
+                <h2>Why make a Kirby store?</h2>
+                <div class="row">
+                    <p>Kirby’s round, rosy cheeks make him absolutely impossible to resist.</p>
+                    <p>His little tiny feet are so adorable when he bounces around.</p>
+                    <p>The soft pink color of Kirby just makes him even cuter.</p>
+                    <p>Those big, wide eyes of his always make him look like he’s in awe of everything.</p>
+                    <p>That bright, cheerful smile? It’s enough to make anyone smile right back.</p>
+                    <p>His tiny, stubby arms are just the cutest little things.</p>
+                    <p>Watching him puff up like a balloon is too precious for words.</p>
+                    <p>When Kirby inhales, he looks like he’s having the time of his life.</p>
+                    <p>His happy-go-lucky attitude makes him instantly lovable.</p>
+                    <p>The little squeaks he makes when he moves are just the cutest.</p>
+                    <p>Seeing him copy other powers while still looking so innocent is just too endearing.</p>
+                    <p>That cute little curl on top of his head is just too sweet.</p>
+                    <p>Kirby’s simple design makes him timeless and irresistibly cute.</p>
+                    <p>His adorable dance moves are guaranteed to make your heart melt.</p>
+                    <p>When he gets excited, his cheeks turn pink, and it’s just the sweetest thing.</p>
+                    <p>There’s something so charming about Kirby’s determination, even in his tiny body.</p>
+                    <p>He fits perfectly into a little ball, and that’s just the ultimate in cuteness.</p>
+                    <p>His tiny appearance makes him seem so pure and harmless.</p>
+                    <p>Kirby’s gentle personality feels like a big, warm hug in character form.</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- Contact Section -->
+        <div id="contact" class="page">
+            <h1>Contact</h1>
+            <hr>
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="email">Email Address:</label>
+                    <input type="email" class="form-control" id="email" placeholder="Enter your email" required>
+                    <div id="emailError" class="text-danger" style="display:none;">Please enter a valid email address.</div>
+                </div>
+                <div class="form-group">
+                    <label for="subject">Subject:</label>
+                    <input type="text" class="form-control" id="subject" placeholder="Enter the subject" required>
+                    <div id="subjectError" class="text-danger" style="display:none;">Subject is required.</div>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message:</label>
+                    <textarea class="form-control" id="message" rows="4" required></textarea>
+                    <div id="messageError" class="text-danger" style="display:none;">Please enter your message.</div>
+                </div>
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </form>
+        </div>
+    </main>
+
+>
+    <script src="./js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
